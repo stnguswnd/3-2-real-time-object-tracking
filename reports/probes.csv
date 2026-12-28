@@ -1,0 +1,4 @@
+rate,stop,stop_initial_px,illumination,illumination_initial_px
+0.001,110,4800,110,21600
+0.01,10,4800,10,21600
+0.1,0,0,0,0

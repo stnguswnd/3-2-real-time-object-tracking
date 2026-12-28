@@ -1,0 +1,10 @@
+video,rate,frames,observations,IDs_30px,IDs_60px,IDs_100px
+data/crossing.mp4,0.001,250,1683,67,48,40
+data/crossing.mp4,0.01,250,928,19,16,15
+data/crossing.mp4,0.1,250,0,0,0,0
+data/crossing2.mp4,0.001,250,1207,31,22,21
+data/crossing2.mp4,0.01,250,800,18,12,11
+data/crossing2.mp4,0.1,250,0,0,0,0
+data/crossing3.mp4,0.001,250,1613,35,23,21
+data/crossing3.mp4,0.01,250,1335,30,19,18
+data/crossing3.mp4,0.1,250,1,1,1,1
