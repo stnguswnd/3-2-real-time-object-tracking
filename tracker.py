@@ -21,6 +21,13 @@ class Tracker:
     def update(self, detections, frame_id):
         if frame_id <= self.frame:
             raise ValueError('frames must increase')
+        # Gaps count as unobserved frames, even when the caller skips updates.
+        gap = frame_id - self.frame - 1
+        if gap:
+            for key, track in list(self.active.items()):
+                track.missed += gap
+                if track.missed > self.max_missed:
+                    del self.active[key]
         self.frame = frame_id
         ids = sorted(self.active)
         a = np.asarray([self.active[i].center for i in ids], float).reshape(-1, 2)

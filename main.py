@@ -1,6 +1,7 @@
 import argparse
 import csv
 import json
+from collections import deque
 from pathlib import Path
 from time import perf_counter
 import cv2
@@ -19,8 +20,10 @@ def draw(img, tracks, index, fps, detected=False):
         for (i, p), (j, q) in zip(t.history, list(t.history)[1:]):
             if i+1 == j:
                 cv2.line(canvas, p, q, (255,130,0), 2)
-    msg = f'Frame {index} | {fps:.1f} FPS' + (' TARGET DETECTED' if detected else '')
+    msg = f'Frame {index} | {fps:.1f} FPS'
     cv2.putText(canvas, msg, (8,23), 0, .55, (30,30,240), 2)
+    if detected:
+        cv2.putText(canvas, 'TARGET DETECTED', (8,47), 0, .55, (30,30,240), 2)
     return canvas
 
 
@@ -30,6 +33,7 @@ def run(args):
     tracker = Tracker(args.distance, args.max_missed)
     cap = cv2.VideoCapture(args.video if args.video else args.camera)
     writer, paused, index, elapsed = None, False, 0, 0.
+    recent = deque(maxlen=30)
     args.out.mkdir(parents=True, exist_ok=True)
     try:
         if not cap.isOpened():
@@ -48,8 +52,9 @@ def run(args):
                     _, det = motion.apply(frame)
                     tracks = tracker.update(det, index)
                     evidence = target.detect(frame) if target else {}
-                    elapsed += perf_counter()-start
-                    fps = (index+1)/max(elapsed, 1e-9)
+                    recent.append(perf_counter()-start)
+                    elapsed += recent[-1]
+                    fps = len(recent)/max(sum(recent), 1e-9)
                     canvas = draw(frame, tracks, index, fps, evidence.get('detected'))
                     if writer is None:
                         writer = cv2.VideoWriter(str(args.out/'overlay.mp4'), cv2.VideoWriter_fourcc(*'mp4v'),

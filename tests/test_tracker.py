@@ -1,4 +1,10 @@
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+import cv2
+import prepare
+from report import event_summary, event_details, save_events
 import numpy as np
 from tracker import Tracker
 from target import Target
@@ -61,3 +67,73 @@ class Tracking(unittest.TestCase):
         self.assertEqual(len(validate([row], {'a':25})),1)
         with self.assertRaises(ValueError):
             validate([row,dict(row,event_id='e2')], {'a':25})
+
+
+    def test_skipped_frames(self):
+        t = Tracker(max_missed=2)
+        t.update([det(1)], 0)
+        self.assertIn(1, t.update([det(1)], 3))
+        self.assertIn(2, t.update([det(1)], 7))
+
+    def test_event_denominator(self):
+        sample = dict(condition='overlap', failures='2', id_switches='0')
+        lines = event_summary([sample, dict(sample, failures='0')])
+        self.assertIn('N/A | N/A | N/A', lines[0])
+        self.assertIn('0 | 2 | 1/2 (50.0%)', lines[1])
+
+    def test_review_template_cannot_replace_results(self):
+        row = dict(zip(FIELDS, 'a single e1 20 50 p 1 1 0 0 0 0 0 note yes'.split()))
+        with TemporaryDirectory() as d:
+            path = Path(d)/'events.csv'
+            save_events([row], path)
+            before = path.read_bytes()
+            with self.assertRaisesRegex(ValueError, 'incomplete review'):
+                save_events([], path)
+            save_events([row], path)
+            self.assertEqual(path.read_bytes(), before)
+
+    def test_manual_protocol(self):
+        row = dict(zip(FIELDS, 'a overlap e1 20 39 p 1 2 5 10 0 1 1 note yes'.split()))
+        for duration in [20, 30]:
+            self.assertIn('20–39 | 1 | 1', event_details([row], {'a':duration})[-1])
+        for duration in [19, 31]:
+            with self.assertRaises(ValueError):
+                event_details([row], {'a':duration})
+        early = event_details([dict(row, start_frame='19')], {'a':25})
+        self.assertIn('초기 배경 적응 구간 포함', early[-1])
+        self.assertNotIn('초기 배경 적응 구간 포함', event_details([row], {'a':25})[-1])
+
+    def test_registered_object_and_overlay(self):
+        from main import draw
+        img = np.random.default_rng(7).integers(0, 256, (240, 320), dtype=np.uint8)
+        match = Target(img).detect(cv2.cvtColor(img, cv2.COLOR_GRAY2BGR))
+        self.assertTrue(match['detected'])
+        frame = np.zeros((240, 320, 3), np.uint8)
+        out = draw(frame, {}, 1, 25, match['detected'])
+        self.assertTrue(out[28:55].any())
+        self.assertFalse(frame.any())
+
+    def test_impossible_counts(self):
+        row = dict(zip(FIELDS, 'a overlap e1 0 14 p 1 2 6 10 0 1 1 note yes'.split()))
+        with self.assertRaises(ValueError):
+            validate([row], {'a': 15})
+        with self.assertRaises(ValueError):
+            validate([dict(row, end_frame='9', wrong_id_run='5', missing_run='0',
+                           id_switches='2', failures='0')], {'a': 15})
+
+    def test_local_clip_registration(self):
+        with TemporaryDirectory() as d, patch.object(prepare, 'MANIFEST', Path(d)/'clips.csv'):
+            prepare.MANIFEST.write_text(','.join(prepare.FIELDS)+'\n', encoding='utf8')
+            clip = Path(d)/'sample.avi'
+            writer = cv2.VideoWriter(str(clip), cv2.VideoWriter_fourcc(*'MJPG'), 2, (64,64))
+            try:
+                for _ in range(40):
+                    writer.write(np.zeros((64,64,3), np.uint8))
+            finally:
+                writer.release()
+            prepare.add_clip(clip)
+            self.assertEqual(prepare.read_manifest()[0]['frames'], '40')
+            before = prepare.MANIFEST.read_bytes()
+            with self.assertRaises(ValueError):
+                prepare.add_clip(clip)
+            self.assertEqual(before, prepare.MANIFEST.read_bytes())

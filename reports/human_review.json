@@ -1,0 +1,12 @@
+{
+  "mission": "3-2",
+  "status": "review_validated",
+  "generated_utc": "2026-12-28T09:16:35.311808+00:00",
+  "review_count": 30,
+  "review_file": "local/events.csv",
+  "review_sha256": "d6ea4c2eb77000bae6d9ddee4e6dc7256db176c0d1dfa809393d96f048ffa4cb",
+  "backup": "local/review_backups/20261228T091635-81e6428e55",
+  "scope": "입력한 추적 사건을 검증하고 조건별 전환·실패 수를 집계했습니다. 자동 집계가 추가 사람 관찰을 대신하지는 않습니다.",
+  "training_performed": false,
+  "overall_mission_pass": false
+}
