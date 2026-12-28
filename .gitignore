@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env*
+local/
+data/*.avi
+data/*.mp4
+data/*.png
+output/

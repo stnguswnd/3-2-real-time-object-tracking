@@ -1,0 +1,4 @@
+video,source_start,frames,fps
+data/crossing.mp4,0,250,10.0
+data/crossing2.mp4,250,250,10.0
+data/crossing3.mp4,500,250,10.0
