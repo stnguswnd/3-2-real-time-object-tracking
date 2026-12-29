@@ -1,0 +1,185 @@
+{
+  "timestamp_utc": "2026-12-29T05:48:46.972049+00:00",
+  "python": "3.10.12",
+  "opencv": "4.12.0",
+  "numpy": "2.2.6",
+  "video": "data/crossing.mp4",
+  "target": "data/target.png",
+  "metric_note": "Allocated IDs and observations are NOT ground-truth ID switches or accuracy.",
+  "learning_rates": [
+    {
+      "rate": 0.001,
+      "opening": 3,
+      "closing": 7,
+      "frames": 250,
+      "observations": 1683,
+      "allocated_ids": 48,
+      "foreground_pixels_sum": 3340520,
+      "processing_fps": 602.6569588090736
+    },
+    {
+      "rate": 0.01,
+      "opening": 3,
+      "closing": 7,
+      "frames": 250,
+      "observations": 928,
+      "allocated_ids": 16,
+      "foreground_pixels_sum": 1114552,
+      "processing_fps": 605.030632736134
+    },
+    {
+      "rate": 0.1,
+      "opening": 3,
+      "closing": 7,
+      "frames": 250,
+      "observations": 0,
+      "allocated_ids": 0,
+      "foreground_pixels_sum": 3315,
+      "processing_fps": 629.0576593901865
+    }
+  ],
+  "synthetic_adaptation": [
+    {
+      "rate": 0.001,
+      "stop": 110,
+      "stop_initial_px": 4800,
+      "illumination": 110,
+      "illumination_initial_px": 21600
+    },
+    {
+      "rate": 0.01,
+      "stop": 10,
+      "stop_initial_px": 4800,
+      "illumination": 10,
+      "illumination_initial_px": 21600
+    },
+    {
+      "rate": 0.1,
+      "stop": 0,
+      "stop_initial_px": 0,
+      "illumination": 0,
+      "illumination_initial_px": 0
+    }
+  ],
+  "morphology": [
+    {
+      "rate": 0.01,
+      "opening": 1,
+      "closing": 1,
+      "frames": 250,
+      "observations": 1005,
+      "allocated_ids": 15,
+      "foreground_pixels_sum": 1256626,
+      "processing_fps": 568.7631225328557
+    },
+    {
+      "rate": 0.01,
+      "opening": 3,
+      "closing": 7,
+      "frames": 250,
+      "observations": 928,
+      "allocated_ids": 16,
+      "foreground_pixels_sum": 1114552,
+      "processing_fps": 715.1467120980959
+    },
+    {
+      "rate": 0.01,
+      "opening": 5,
+      "closing": 11,
+      "frames": 250,
+      "observations": 855,
+      "allocated_ids": 13,
+      "foreground_pixels_sum": 1000252,
+      "processing_fps": 617.0867891032167
+    }
+  ],
+  "target_features": [
+    {
+      "rotation_degrees": 0,
+      "covered_fraction": 0,
+      "registered": 865,
+      "observed": 865,
+      "matches": 865,
+      "inliers": 865,
+      "inlier_ratio": 1.0,
+      "match_rate": 1.0,
+      "detected": true
+    },
+    {
+      "rotation_degrees": 30,
+      "covered_fraction": 0,
+      "registered": 865,
+      "observed": 876,
+      "matches": 399,
+      "inliers": 396,
+      "inlier_ratio": 0.9924812030075187,
+      "match_rate": 0.461271676300578,
+      "detected": true
+    },
+    {
+      "rotation_degrees": 60,
+      "covered_fraction": 0,
+      "registered": 865,
+      "observed": 877,
+      "matches": 302,
+      "inliers": 294,
+      "inlier_ratio": 0.9735099337748344,
+      "match_rate": 0.3491329479768786,
+      "detected": true
+    },
+    {
+      "rotation_degrees": 0,
+      "covered_fraction": 0.3,
+      "registered": 865,
+      "observed": 854,
+      "matches": 348,
+      "inliers": 348,
+      "inlier_ratio": 1.0,
+      "match_rate": 0.4023121387283237,
+      "detected": true
+    },
+    {
+      "rotation_degrees": 0,
+      "covered_fraction": 0.5,
+      "registered": 865,
+      "observed": 778,
+      "matches": 56,
+      "inliers": 52,
+      "inlier_ratio": 0.9285714285714286,
+      "match_rate": 0.06473988439306358,
+      "detected": true
+    }
+  ],
+  "brightness": [
+    {
+      "factor": 1,
+      "registered": 865,
+      "observed": 865,
+      "matches": 865,
+      "inliers": 865,
+      "inlier_ratio": 1.0,
+      "match_rate": 1.0,
+      "detected": true
+    },
+    {
+      "factor": 0.5,
+      "registered": 865,
+      "observed": 766,
+      "matches": 695,
+      "inliers": 695,
+      "inlier_ratio": 1.0,
+      "match_rate": 0.8034682080924855,
+      "detected": true
+    },
+    {
+      "factor": 0.25,
+      "registered": 865,
+      "observed": 468,
+      "matches": 376,
+      "inliers": 374,
+      "inlier_ratio": 0.9946808510638298,
+      "match_rate": 0.4346820809248555,
+      "detected": true
+    }
+  ]
+}

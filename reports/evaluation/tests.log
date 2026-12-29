@@ -1,0 +1,24 @@
+test_pause_snapshot_resume_quit (test_tracker.KeyboardFlow) ... ok
+test_invalid_kernels (test_tracker.MorphologyParameters) ... ok
+test_larger_opening_removes_small_foreground (test_tracker.MorphologyParameters) ... ok
+test_blank (test_tracker.Tracking) ... ok
+test_distance (test_tracker.Tracking) ... ok
+test_double_count (test_tracker.Tracking) ... ok
+test_event_denominator (test_tracker.Tracking) ... ok
+test_expiry (test_tracker.Tracking) ... ok
+test_impossible_counts (test_tracker.Tracking) ... ok
+test_local_clip_registration (test_tracker.Tracking) ... ok
+test_manual_protocol (test_tracker.Tracking) ... ok
+test_order (test_tracker.Tracking) ... ok
+test_overlap (test_tracker.Tracking) ... ok
+test_registered_object_and_overlay (test_tracker.Tracking) ... ok
+test_review_template_cannot_replace_results (test_tracker.Tracking) ... ok
+test_runs (test_tracker.Tracking) ... ok
+test_skipped_frames (test_tracker.Tracking) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.121s
+
+OK
+2 frames 3258.09 processing FPS
+{'video': 'data/sample.avi', 'source_start': 0, 'frames': 40, 'fps': 2.0} c6f6980e72db0037e4881b4d73a62df84a226503bda2a7c5a71e955e6f5d3294

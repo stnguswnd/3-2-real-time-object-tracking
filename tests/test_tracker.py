@@ -137,3 +137,52 @@ class Tracking(unittest.TestCase):
             with self.assertRaises(ValueError):
                 prepare.add_clip(clip)
             self.assertEqual(before, prepare.MANIFEST.read_bytes())
+
+
+class MorphologyParameters(unittest.TestCase):
+    def test_invalid_kernels(self):
+        from motion import Motion
+        for value in (0, -1, 2, 3.5, True):
+            with self.assertRaises(ValueError):
+                Motion(open_kernel=value)
+            with self.assertRaises(ValueError):
+                Motion(close_kernel=value)
+
+    def test_larger_opening_removes_small_foreground(self):
+        from motion import Motion
+        base = np.zeros((80,80,3), np.uint8)
+        changed = base.copy()
+        changed[35:38,35:38] = 255
+        sizes = []
+        for kernel in (1,5):
+            model = Motion(rate=.001, warmup=0, min_area=1, open_kernel=kernel, close_kernel=1)
+            for _ in range(30):
+                model.apply(base)
+            mask, _ = model.apply(changed)
+            sizes.append(cv2.countNonZero(mask))
+        self.assertGreater(sizes[0], 0)
+        self.assertEqual(sizes[1], 0)
+
+
+class KeyboardFlow(unittest.TestCase):
+    def test_pause_snapshot_resume_quit(self):
+        import csv
+        from types import SimpleNamespace
+        from main import run
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            video = root/'input.avi'
+            writer = cv2.VideoWriter(str(video),cv2.VideoWriter_fourcc(*'MJPG'),10,(64,64))
+            self.assertTrue(writer.isOpened())
+            for _ in range(8):
+                writer.write(np.zeros((64,64,3),np.uint8))
+            writer.release()
+            args = SimpleNamespace(target=None, rate=.01, warmup=0, min_area=1,
+                open_kernel=3, close_kernel=7, distance=60, max_missed=15,
+                video=str(video), camera=None, out=root/'out', limit=0, headless=False)
+            with patch('cv2.imshow') as show, patch('cv2.waitKey',side_effect=list(map(ord,'pspq'))), patch('cv2.destroyAllWindows'):
+                run(args)
+            self.assertEqual(show.call_count,4)
+            self.assertTrue((args.out/'0.png').is_file())
+            with (args.out/'frames.csv').open() as handle:
+                self.assertEqual(len(list(csv.DictReader(handle))),2)

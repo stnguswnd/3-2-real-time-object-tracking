@@ -29,7 +29,7 @@ def draw(img, tracks, index, fps, detected=False):
 
 def run(args):
     target = Target(cv2.imread(args.target, 0)) if args.target else None
-    motion = Motion(args.rate, args.warmup, args.min_area)
+    motion = Motion(args.rate, args.warmup, args.min_area, args.open_kernel, args.close_kernel)
     tracker = Tracker(args.distance, args.max_missed)
     cap = cv2.VideoCapture(args.video if args.video else args.camera)
     writer, paused, index, elapsed = None, False, 0, 0.
@@ -94,6 +94,6 @@ if __name__ == '__main__':
     p.add_argument('--rate', type=float, default=.01)
     p.add_argument('--out', type=Path, default=Path('output'))
     p.add_argument('--headless', action='store_true')
-    for name, val in dict(limit=0, distance=60, max_missed=15, warmup=20, min_area=250).items():
+    for name, val in dict(limit=0, distance=60, max_missed=15, warmup=20, min_area=250, open_kernel=3, close_kernel=7).items():
         p.add_argument('--'+name.replace('_','-'), type=int, default=val)
     run(p.parse_args())
